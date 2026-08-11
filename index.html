@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7b4b2a">
+  <meta name="description" content="Toko Ibu Mamik - kebutuhan harian untuk keluarga.">
+  <title>Toko Ibu Mamik</title>
+  <style>
+    :root{
+      --brown:#7b4b2a;
+      --brown-dark:#57331e;
+      --cream:#fffaf0;
+      --cream2:#f5ead7;
+      --green:#6d8b45;
+      --orange:#d47a35;
+      --text:#2e241d;
+      --muted:#75695f;
+      --white:#fff;
+      --shadow:0 12px 35px rgba(71,43,25,.10);
+      --radius:22px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+      background:var(--cream);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1120px,92%);margin:auto}
+    header{
+      position:sticky;top:0;z-index:20;
+      background:rgba(255,250,240,.94);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(123,75,42,.10);
+    }
+    .nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;color:var(--brown-dark)}
+    .brand img{width:48px;height:48px;border-radius:14px;object-fit:cover;background:white}
+    .brand span{font-size:18px}
+    .navlinks{display:flex;gap:24px;color:#5f5147;font-weight:600;font-size:14px}
+    .navlinks a:hover{color:var(--brown)}
+    .menu{display:none;border:0;background:transparent;font-size:25px;cursor:pointer}
+    .hero{padding:72px 0 60px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:55px}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 14px;border-radius:99px;background:#f0e2cf;
+      color:var(--brown);font-size:13px;font-weight:800;margin-bottom:18px
+    }
+    h1{font-size:clamp(38px,6vw,66px);line-height:1.05;letter-spacing:-2px;color:var(--brown-dark)}
+    .hero p{font-size:18px;color:var(--muted);max-width:580px;margin:20px 0 28px}
+    .buttons{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:9px;
+      padding:13px 20px;border-radius:14px;font-weight:800;border:1px solid transparent;
+      transition:.2s;cursor:pointer
+    }
+    .btn-primary{background:var(--brown);color:white;box-shadow:0 8px 18px rgba(123,75,42,.20)}
+    .btn-primary:hover{background:var(--brown-dark);transform:translateY(-2px)}
+    .btn-light{background:white;border-color:#eadbc8;color:var(--brown)}
+    .hero-card{
+      background:linear-gradient(145deg,#fff,#f3e5cf);
+      border-radius:32px;padding:30px;box-shadow:var(--shadow);
+      display:flex;justify-content:center;align-items:center;min-height:390px;
+      position:relative
+    }
+    .hero-card:before,.hero-card:after{
+      content:"";position:absolute;border-radius:50%;background:#e8d5ba;opacity:.45
+    }
+    .hero-card:before{width:180px;height:180px;right:-50px;top:-40px}
+    .hero-card:after{width:120px;height:120px;left:-35px;bottom:-30px}
+    .hero-logo{width:min(100%,390px);aspect-ratio:1;object-fit:contain;position:relative;z-index:1;mix-blend-mode:multiply}
+    section{padding:68px 0}
+    .section-head{text-align:center;margin-bottom:34px}
+    .section-head h2{font-size:34px;color:var(--brown-dark);margin-bottom:8px}
+    .section-head p{color:var(--muted)}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .feature{background:white;border:1px solid #eee1d0;border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+    .icon{width:50px;height:50px;border-radius:15px;background:#f4e6d2;display:grid;place-items:center;font-size:25px;margin-bottom:15px}
+    .feature h3{font-size:18px;margin-bottom:5px;color:var(--brown-dark)}
+    .feature p{font-size:14px;color:var(--muted)}
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .product{background:white;border:1px solid #eee1d0;border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+    .product-img{height:155px;display:grid;place-items:center;background:#f7eddd;font-size:54px}
+    .product-body{padding:18px}
+    .product h3{font-size:17px;color:var(--brown-dark)}
+    .product p{font-size:13px;color:var(--muted);margin:5px 0 14px}
+    .order-small{width:100%;padding:10px;border-radius:11px;border:0;background:var(--green);color:#fff;font-weight:800;cursor:pointer}
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .info-card{background:white;border-radius:var(--radius);padding:28px;border:1px solid #eee1d0;box-shadow:var(--shadow)}
+    .info-card h3{color:var(--brown-dark);margin-bottom:14px}
+    .info-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f0e7dc}
+    .info-row:last-child{border-bottom:0}
+    .info-row b{min-width:95px}
+    .info-row span{color:var(--muted)}
+    .cta{
+      background:var(--brown-dark);color:#fff;border-radius:30px;padding:42px;
+      display:flex;justify-content:space-between;align-items:center;gap:25px
+    }
+    .cta h2{font-size:32px;line-height:1.2;margin-bottom:8px}
+    .cta p{color:#e8d8c9}
+    .cta .btn{background:#fff;color:var(--brown-dark)}
+    footer{padding:35px 0;color:#88796c;font-size:13px;text-align:center}
+    .wa-float{
+      position:fixed;right:20px;bottom:20px;z-index:30;
+      width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+      background:#25D366;color:#fff;font-size:28px;box-shadow:0 10px 25px rgba(0,0,0,.20)
+    }
+    .note{font-size:12px;color:#9a8978;margin-top:12px;text-align:center}
+    @media(max-width:850px){
+      .navlinks{display:none}.menu{display:block}
+      .navlinks.open{display:flex;position:absolute;top:74px;left:0;right:0;background:var(--cream);
+        padding:18px 4%;flex-direction:column;gap:14px;border-bottom:1px solid #eadfce}
+      .hero-grid{grid-template-columns:1fr;gap:30px}.hero{padding-top:45px}
+      .hero-card{min-height:300px}
+      .features{grid-template-columns:1fr}
+      .products{grid-template-columns:repeat(2,1fr)}
+      .info-grid{grid-template-columns:1fr}
+      .cta{flex-direction:column;align-items:flex-start}
+    }
+    @media(max-width:480px){
+      .products{grid-template-columns:1fr 1fr;gap:12px}
+      .product-img{height:120px}.product-body{padding:14px}
+      .hero p{font-size:16px}
+      .cta{padding:28px 22px}.cta h2{font-size:26px}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#beranda">
+      <img src="assets/logo-toko.jpg" alt="Logo Toko Ibu Mamik">
+      <span>Toko Ibu Mamik</span>
+    </a>
+    <button class="menu" onclick="toggleMenu()" aria-label="Menu">☰</button>
+    <nav class="navlinks" id="navlinks">
+      <a href="#beranda">Beranda</a>
+      <a href="#produk">Produk</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#lokasi">Lokasi</a>
+    </nav>
+  </div>
+</header>
+
+<main id="beranda">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">🏠 Belanja kebutuhan harian lebih mudah</div>
+        <h1>Selamat datang di<br><span style="color:var(--orange)">Toko Ibu Mamik</span></h1>
+        <p>
+          Toko kebutuhan harian untuk keluarga. Datang langsung ke toko
+          atau hubungi kami melalui WhatsApp untuk menanyakan ketersediaan barang.
+        </p>
+        <div class="buttons">
+          <a class="btn btn-primary" href="https://wa.me/62895419100905?text=Halo%20Toko%20Ibu%20Mamik,%20saya%20ingin%20bertanya%20tentang%20produk." target="_blank">💬 Chat WhatsApp</a>
+          <a class="btn btn-light" href="#produk">🛍️ Lihat Produk</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img class="hero-logo" src="assets/logo-toko.jpg" alt="Toko Ibu Mamik">
+      </div>
+    </div>
+  </section>
+
+  <section id="tentang">
+    <div class="container">
+      <div class="section-head">
+        <h2>Kenapa Belanja di Toko Ibu Mamik?</h2>
+        <p>Praktis, dekat, dan siap membantu kebutuhan harian Anda.</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="icon">🛒</div>
+          <h3>Kebutuhan Harian</h3>
+          <p>Temukan berbagai kebutuhan rumah tangga dan bahan pokok dalam satu tempat.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">💬</div>
+          <h3>Pesan via WhatsApp</h3>
+          <p>Tanyakan stok atau kebutuhan Anda dengan cepat melalui WhatsApp.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">⏰</div>
+          <h3>Buka Pagi Hari</h3>
+          <p>Melayani pelanggan setiap hari pada jam operasional yang tertera di website.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="produk">
+    <div class="container">
+      <div class="section-head">
+        <h2>Produk & Kebutuhan</h2>
+        <p>Daftar di bawah adalah contoh kategori yang bisa kamu ubah sesuai barang yang dijual.</p>
+      </div>
+      <div class="products">
+        <div class="product">
+          <div class="product-img">🍚</div>
+          <div class="product-body"><h3>Beras</h3><p>Bahan pokok</p><button class="order-small" onclick="order('Beras')">Tanya Stok</button></div>
+        </div>
+        <div class="product">
+          <div class="product-img">🛢️</div>
+          <div class="product-body"><h3>Minyak Goreng</h3><p>Kebutuhan dapur</p><button class="order-small" onclick="order('Minyak Goreng')">Tanya Stok</button></div>
+        </div>
+        <div class="product">
+          <div class="product-img">🥚</div>
+          <div class="product-body"><h3>Telur</h3><p>Kebutuhan dapur</p><button class="order-small" onclick="order('Telur')">Tanya Stok</button></div>
+        </div>
+        <div class="product">
+          <div class="product-img">🍜</div>
+          <div class="product-body"><h3>Mie Instan</h3><p>Kebutuhan harian</p><button class="order-small" onclick="order('Mie Instan')">Tanya Stok</button></div>
+        </div>
+        <div class="product">
+          <div class="product-img">🍬</div>
+          <div class="product-body"><h3>Gula</h3><p>Bahan pokok</p><button class="order-small" onclick="order('Gula')">Tanya Stok</button></div>
+        </div>
+        <div class="product">
+          <div class="product-img">🧂</div>
+          <div class="product-body"><h3>Garam</h3><p>Bumbu dapur</p><button class="order-small" onclick="order('Garam')">Tanya Stok</button></div>
+        </div>
+        <div class="product">
+          <div class="product-img">🧴</div>
+          <div class="product-body"><h3>Kebutuhan Rumah</h3><p>Perlengkapan rumah tangga</p><button class="order-small" onclick="order('Kebutuhan Rumah')">Tanya Stok</button></div>
+        </div>
+        <div class="product">
+          <div class="product-img">🛍️</div>
+          <div class="product-body"><h3>Lainnya</h3><p>Hubungi kami untuk menanyakan produk</p><button class="order-small" onclick="order('Produk lainnya')">Tanya Stok</button></div>
+        </div>
+      </div>
+      <p class="note">* Nama dan kategori produk di atas bisa kamu edit langsung di file index.html.</p>
+    </div>
+  </section>
+
+  <section id="lokasi">
+    <div class="container">
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>📍 Informasi Toko</h3>
+          <div class="info-row"><b>Nama</b><span>Toko Ibu Mamik</span></div>
+          <div class="info-row"><b>WhatsApp</b><span>0895-4191-00905</span></div>
+          <div class="info-row"><b>Jam buka</b><span>05:00 – 11:30 WIB</span></div>
+          <div class="info-row"><b>Lokasi</b><span>Silakan buka peta melalui tombol di bawah.</span></div>
+          <br>
+          <a class="btn btn-primary" href="https://share.google/mG0n5YVfSIU4FzKgi" target="_blank">📍 Buka Lokasi di Google Maps</a>
+        </div>
+        <div class="info-card">
+          <h3>💬 Butuh sesuatu?</h3>
+          <p style="color:var(--muted);margin-bottom:18px">
+            Sebelum datang, kamu bisa menghubungi Toko Ibu Mamik untuk menanyakan
+            stok barang yang sedang dicari.
+          </p>
+          <a class="btn btn-primary" href="https://wa.me/62895419100905?text=Halo%20Toko%20Ibu%20Mamik,%20apakah%20barang%20yang%20saya%20cari%20masih%20tersedia%3F" target="_blank">💬 Hubungi WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h2>Belanja kebutuhan harian jadi lebih mudah.</h2>
+          <p>Toko Ibu Mamik siap melayani kebutuhan Anda.</p>
+        </div>
+        <a class="btn" href="https://wa.me/62895419100905?text=Halo%20Toko%20Ibu%20Mamik" target="_blank">Chat Sekarang →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © <span id="year"></span> Toko Ibu Mamik. Semua hak dilindungi.
+</footer>
+
+<a class="wa-float" href="https://wa.me/62895419100905?text=Halo%20Toko%20Ibu%20Mamik" target="_blank" aria-label="WhatsApp">◉</a>
+
+<script>
+  const WA = "62895419100905";
+
+  function toggleMenu(){
+    document.getElementById("navlinks").classList.toggle("open");
+  }
+
+  function order(product){
+    const text = `Halo Toko Ibu Mamik, saya ingin menanyakan ketersediaan ${product}. Apakah masih tersedia?`;
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, "_blank");
+  }
+
+  document.querySelectorAll(".navlinks a").forEach(a=>{
+    a.addEventListener("click",()=>document.getElementById("navlinks").classList.remove("open"));
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
